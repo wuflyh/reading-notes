@@ -229,3 +229,18 @@ a { color: var(--link); }
 .post-content h4 { font-size: 1.1em; }
 .entry-header h2 { font-size: 1.3rem; }
 .first-entry .entry-header h1 { font-size: 1.8rem; }
+
+/* ---------- Related posts ("You may also like") ---------- */
+.related-posts {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.related-posts h3 {
+  font-size: 1.1rem;
+  margin: 0 0 0.75rem 0;
+  color: var(--primary);
+}
+.related-posts ul { list-style: none; padding: 0; margin: 0; }
+.related-posts li { margin: 0.35rem 0; }
+.related-posts time { color: var(--secondary); font-size: 0.85em; }

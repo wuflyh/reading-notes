@@ -1,0 +1,16 @@
+{{- if site.Params.ShowRelated | default false }}
+  {{- $related := site.RegularPages.Related . | first 5 }}
+  {{- with $related }}
+  <section class="related-posts">
+    <h3>You may also like</h3>
+    <ul>
+      {{- range . }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{- with .Date }}<time datetime="{{ .Format "2006-01-02" }}"> · {{ .Format "Jan 2, 2006" }}</time>{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+{{- end }}
