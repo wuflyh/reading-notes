@@ -22,7 +22,7 @@ meta:
 
 ## 1. Summary
 
-OneSearch replaces the traditional multi-stage cascading architecture (MCA: recall $\rightarrow$ pre-ranking $\rightarrow$ ranking) with a single generative Transformer built around three core modules:
+OneSearch replaces the traditional multi-stage cascading architecture (MCA: recall → pre-ranking → ranking) with a single generative Transformer built around three core modules:
 
 A. **Keyword-Enhanced Hierarchical Quantization Encoding (KHQE)** that constructs item SIDs from collaborative-semantic alignment, NER core keyword enhancement and hybrid RQ-OPQ Tokenization 
 
