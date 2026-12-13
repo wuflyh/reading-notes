@@ -5,17 +5,17 @@ title: |-
 date: 2026-12-09T15:58:24-08:00
 tags:
   - GR
-  - Search
   - Recommendation
-  - Ranking
+  - Transformer
 categories:
   - Retrieval & Ranking
 math: true
 draft: false
 meta:
-  authors: [Jiaxin Deng et al.]
+  authors:
+    - Jiaxin Deng et al.
   venue: ""
-  url: "https://arxiv.org/abs/2502.18965"
+  url: https://arxiv.org/abs/2502.18965
   year: 2025
   month: 2
   rating: 3
