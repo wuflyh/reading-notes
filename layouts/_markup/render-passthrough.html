@@ -1,0 +1,7 @@
+{{- /* Wrap every passthrough (LaTeX) element so Pagefind skips the raw source
+       but MathJax still parses the $…$ or $$…$$ delimiters inside. */ -}}
+{{- if eq .Type "block" -}}
+<div class="math-block" data-pagefind-ignore="all">$${{ .Inner | safeHTML }}$$</div>
+{{- else -}}
+<span class="math-inline" data-pagefind-ignore="all">${{ .Inner | safeHTML }}$</span>
+{{- end -}}

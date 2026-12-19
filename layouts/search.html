@@ -19,16 +19,22 @@
 <script src="{{ "pagefind/pagefind-ui.js" | relURL }}"></script>
 
 <div id="search" class="pagefind-wrapper"></div>
+<p class="search-hint" style="font-size:0.85em; color:var(--secondary); margin-top:0.5rem;">
+  Tip: wrap short acronyms in quotes — e.g. <code>"GR"</code> — to match the exact word only.
+</p>
 
 <script>
   window.addEventListener('DOMContentLoaded', () => {
-    new PagefindUI({
+    const ui = new PagefindUI({
       element: "#search",
       bundlePath: "{{ "pagefind/" | relURL }}",
       showImages: false,
       showSubResults: true,
       resetStyles: false,
       excerptLength: 25,
+      ranking: {
+        termSimilarity: 6.0  // heavily favor exact word matches over prefix matches
+      },
       translations: { placeholder: "Search papers, concepts, authors…" }
     });
   });
