@@ -3,9 +3,10 @@ locale = 'en-us'
 title = "Flying — My Paper Reading Notes"
 theme = "PaperMod"
 
-# Enable JSON output for the search index (Fuse.js)
-[outputs]
-  home = ["HTML", "RSS", "JSON"]
+# Search is now handled by Pagefind (built in CI via `npx pagefind --site public`).
+# The legacy Fuse.js config below is commented out; uncomment to roll back.
+# [outputs]
+#   home = ["HTML", "RSS", "JSON"]
 
 # Tags & categories are Hugo defaults, listed here explicitly for clarity
 [taxonomies]
@@ -54,14 +55,15 @@ theme = "PaperMod"
   [params.footer]
     text = "Read and written with an LLM as a thinking partner."
 
-  [params.fuseOpts]
-    isCaseSensitive = false
-    shouldSort = true
-    location = 0
-    distance = 1000
-    threshold = 0.4
-    minMatchCharLength = 0
-    keys = ["title", "permalink", "summary", "content"]
+  # Legacy Fuse.js tuning — unused now that Pagefind handles search. Kept for rollback.
+  # [params.fuseOpts]
+  #   isCaseSensitive = false
+  #   shouldSort = true
+  #   location = 0
+  #   distance = 1000
+  #   threshold = 0.4
+  #   minMatchCharLength = 0
+  #   keys = ["title", "permalink", "summary", "content"]
 
 [markup]
   [markup.highlight]

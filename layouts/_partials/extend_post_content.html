@@ -1,7 +1,7 @@
 {{- if site.Params.ShowRelated | default false }}
   {{- $related := site.RegularPages.Related . | first 5 }}
   {{- with $related }}
-  <section class="related-posts">
+  <section class="related-posts" data-pagefind-ignore>
     <h3>You may also like</h3>
     <ul>
       {{- range . }}
