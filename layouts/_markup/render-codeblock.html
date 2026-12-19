@@ -1,0 +1,11 @@
+{{- /* Highlight code with Chroma using the site-level markup.highlight config,
+       then add data-pagefind-ignore to the line-number column so Pagefind
+       doesn't surface "1 2 3 4 ..." in search excerpts. The code column
+       (second <td>) stays indexed so function/variable names remain searchable. */ -}}
+{{- $opts := dict "lineNos" true "lineNumbersInTable" true "noClasses" true -}}
+{{- $highlighted := transform.Highlight (trim .Inner "\n\r") .Type $opts -}}
+{{- $withIgnore := replaceRE
+    "(<table[^>]*>\\s*<tr>\\s*)<td([^>]*)>"
+    "${1}<td${2} data-pagefind-ignore=\"all\">"
+    $highlighted -}}
+{{ $withIgnore | safeHTML }}
