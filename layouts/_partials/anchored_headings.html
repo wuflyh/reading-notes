@@ -1,0 +1,8 @@
+{{- /* Overrides PaperMod's anchored_headings.html to add data-pagefind-ignore
+      on the anchor marker, so Pagefind's indexer skips the `#` character
+      that would otherwise leak into search snippets. */ -}}
+{{ . | replaceRE
+    "(<h[1-6] id=\"([^\"]+)\".+)(</h[1-6]+>)"
+    "${1}<a hidden class=\"anchor\" aria-hidden=\"true\" data-pagefind-ignore=\"all\" href=\"#${2}\">#</a>${3}"
+    | safeHTML
+}}
