@@ -15,8 +15,8 @@
     {{- end }}
 </header>
 
-<link href="{{ "/pagefind/pagefind-ui.css" | relURL }}" rel="stylesheet">
-<script src="{{ "/pagefind/pagefind-ui.js" | relURL }}"></script>
+<link href="{{ "pagefind/pagefind-ui.css" | relURL }}" rel="stylesheet">
+<script src="{{ "pagefind/pagefind-ui.js" | relURL }}"></script>
 
 <div id="search" class="pagefind-wrapper"></div>
 
@@ -24,7 +24,7 @@
   window.addEventListener('DOMContentLoaded', () => {
     new PagefindUI({
       element: "#search",
-      bundlePath: "{{ "/pagefind/" | relURL }}",
+      bundlePath: "{{ "pagefind/" | relURL }}",
       showImages: false,
       showSubResults: true,
       resetStyles: false,
