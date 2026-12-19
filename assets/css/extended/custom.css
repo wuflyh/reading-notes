@@ -292,11 +292,19 @@ a { color: var(--link); }
 }
 .pagefind-ui__result-title a,
 .pagefind-ui__result-link { color: var(--primary) !important; }
-.pagefind-ui__result-excerpt mark {
-  background: var(--tertiary);
-  color: var(--primary);
-  padding: 0 0.15em;
+/* Match highlight — amber in both modes, swap text color for contrast */
+.pagefind-ui__result-excerpt mark,
+mark.pagefind-highlight {
+  background: #fde047 !important;         /* amber-300 */
+  color: #1f2937 !important;              /* near-black for strong contrast */
+  padding: 0 0.2em;
   border-radius: 2px;
+  font-weight: 600;
+}
+.dark .pagefind-ui__result-excerpt mark,
+.dark mark.pagefind-highlight {
+  background: #facc15 !important;         /* amber-400, pops on navy */
+  color: #0c1a2e !important;
 }
 .pagefind-ui__result + .pagefind-ui__result { border-top: 1px solid var(--border); }
 
