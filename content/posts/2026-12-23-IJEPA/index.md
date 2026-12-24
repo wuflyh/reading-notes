@@ -567,10 +567,11 @@ The Three Small Differences from BERT
 
 The loss functions could be
 
-1. Standard Supervised ViT (Image Classification): **Cross-Entropy Loss** comparing the predicted class probabilities (via softmax) against the ground-truth class label.
-2. Inside I-JEPA (Self-Supervised): **Squared $L_2$ distance (MSE)** in representation space between the predictor's output and the sliced target encoder output $s_y(i)$, summed over the patches in each target block and averaged across all $M$ blocks:
+1. **Standard Supervised ViT** (Image Classification): **Cross-Entropy Loss** comparing the predicted class probabilities (via softmax) against the ground-truth class label.
+2. **I-JEPA** (Self-Supervised): **Squared $L_2$ distance (MSE)** in representation space between the predictor's output and the sliced target encoder output $s_y(i)$, summed over the patches in each target block and averaged across all $M$ blocks:
 
-$$\mathcal{L} = \frac{1}{M} \sum_{i=1}^{M} \sum_{j \in B_i} \left\Vert{} \hat{s}_{y_j} - s_{y_j} \right\Vert{}_2^2$$
+    $$\mathcal{L} = \frac{1}{M} \sum_{i=1}^{M} \sum_{j \in B_i} \left\Vert{} \hat{s}_{y_j} - s_{y_j} \right\Vert{}_2^2$$
+
 3. **MAE (Masked Autoencoder):** A lightweight ViT decoder outputs reconstructed **raw pixels** for the masked patches, trained with **MSE loss in pixel space**.
 4. **CLIP / SigLIP (Vision-Language):** Outputs a single global image embedding `[B, D]` aligned against a text encoder's embedding using a **contrastive loss** (like InfoNCE).
 5. **DINO / iBOT:** Projects the ViT output through an MLP head into a high-dimensional probability distribution over prototypes, trained with **cross-entropy loss** matching student predictions to a teacher EMA network across different augmented views.
